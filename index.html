@@ -8,15 +8,10 @@
 <title>Gaeel AI</title>
 
 <style>
-:root {
-  --bg:#101114;
-  --panel:#17191e;
-  --panel2:#202229;
-  --border:#2b2e36;
-  --text:#f4f4f5;
-  --muted:#999da8;
-  --accent:#8b6cff;
-  --accent2:#6848dc;
+:root{
+  --bg:#101114;--panel:#17191e;--panel2:#202229;
+  --border:#2b2e36;--text:#f4f4f5;--muted:#999da8;
+  --accent:#8b6cff;--accent2:#6848dc;
 }
 *{box-sizing:border-box}
 body{
@@ -24,7 +19,7 @@ body{
   font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   height:100dvh;overflow:hidden
 }
-button,textarea{font:inherit}
+button,textarea,input,select{font:inherit}
 button{cursor:pointer}
 .app{display:flex;height:100dvh;width:100%}
 .sidebar{
@@ -73,12 +68,10 @@ button{cursor:pointer}
   border:1px solid var(--border);background:var(--panel);color:#ddd;
   border-radius:10px;width:38px;height:38px
 }
-.icon-btn:hover{background:var(--panel2)}
 .auth-btn{
   border:0;background:var(--accent2);color:white;
   border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700
 }
-.auth-btn:hover{background:#8062ed}
 #clerkUserButton{display:none;align-items:center;justify-content:center}
 #clerkUserButton .cl-userButtonBox{direction:ltr}
 .chat-area{flex:1;overflow-y:auto;padding:30px 18px 20px;scroll-behavior:smooth}
@@ -118,14 +111,13 @@ button{cursor:pointer}
   object-fit:contain;border-radius:13px;margin:8px 0;
   border:1px solid var(--border);background:#08090b
 }
-.message-tools{display:flex;gap:6px;margin-top:9px}
+.message-tools{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
 .message-tools button{
   background:transparent;border:1px solid var(--border);color:var(--muted);
   padding:5px 9px;border-radius:7px;font-size:12px
 }
 .message-tools button:hover{color:white;background:var(--panel2)}
 .typing{color:var(--muted);font-size:13px}
-
 .composer-wrap{padding:12px 18px 16px}
 .composer{max-width:820px;margin:auto}
 .input-box{
@@ -144,17 +136,14 @@ button{cursor:pointer}
   width:39px;height:39px;min-width:39px;border:0;border-radius:12px;
   color:white;background:var(--accent2);font-size:19px
 }
-.send-btn:hover{background:#8062ed}
 .send-btn:disabled{opacity:.4;cursor:not-allowed}
 .disclaimer{text-align:center;color:#777b85;font-size:11px;padding-top:10px}
-
 .media-actions{display:flex;gap:7px;align-items:center}
 .media-btn{
   width:39px;height:39px;min-width:39px;border-radius:12px;
   border:1px solid var(--border);background:var(--panel2);
   color:#dedee5;font-size:18px;display:grid;place-items:center
 }
-.media-btn:hover{background:#30284b;border-color:#8065e8}
 .media-btn:disabled{opacity:.4;cursor:not-allowed}
 .image-preview{
   display:none;align-items:center;gap:12px;
@@ -162,9 +151,7 @@ button{cursor:pointer}
   border:1px solid var(--border);border-radius:13px
 }
 .image-preview.show{display:flex}
-.image-preview img{
-  width:65px;height:65px;object-fit:cover;border-radius:9px
-}
+.image-preview img{width:65px;height:65px;object-fit:cover;border-radius:9px}
 .preview-info{flex:1;min-width:0}
 .preview-title{font-size:13px}
 .preview-subtitle{font-size:11px;color:var(--muted)}
@@ -173,21 +160,32 @@ button{cursor:pointer}
   border-radius:9px;background:#292b34;color:white
 }
 #imagePicker,#cameraPicker{display:none}
-
 .overlay{display:none;position:fixed;inset:0;background:#0009;z-index:4}
 
-/* صفحة الاشتراكات */
-.page{
-  display:none;flex:1;overflow-y:auto;padding:25px 18px 45px
-}
+/* صفحات التطبيق */
+.page{display:none;flex:1;overflow-y:auto;padding:25px 18px 45px}
 .page.active{display:block}
 .page-container{max-width:850px;margin:auto}
 .page-header{text-align:center;margin:15px 0 28px}
 .page-header h1{font-size:29px;margin:0 0 10px}
 .page-header p{color:var(--muted);font-size:14px}
-.plans{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px
+.back-button{
+  background:transparent;border:1px solid var(--border);color:#ddd;
+  padding:9px 14px;border-radius:9px;margin-bottom:18px
 }
+
+/* أزرار الأدوات */
+.quick-tools{
+  display:flex;gap:7px;flex-wrap:wrap;margin-bottom:9px
+}
+.quick-tool{
+  border:1px solid var(--border);background:#1b1d23;
+  color:#ddd;border-radius:9px;padding:7px 11px;font-size:12px
+}
+.quick-tool:hover{background:#292438;border-color:#8065e8}
+
+/* الاشتراكات */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .plan{
   background:var(--panel);border:1px solid var(--border);
   border-radius:18px;padding:23px;position:relative
@@ -211,20 +209,89 @@ button{cursor:pointer}
 }
 .plan-button.primary{background:var(--accent2);border-color:var(--accent2)}
 .plan-button:disabled{opacity:.55;cursor:not-allowed}
-.plan-button:hover:not(:disabled){filter:brightness(1.15)}
 .current-plan{
   background:#1d2028;border:1px solid var(--border);border-radius:13px;
   padding:15px;margin-bottom:20px;text-align:center;font-size:14px
 }
-.note{
-  color:var(--muted);font-size:12px;text-align:center;
-  line-height:1.8;margin-top:22px
-}
-.back-button{
-  background:transparent;border:1px solid var(--border);color:#ddd;
-  padding:9px 14px;border-radius:9px;margin-bottom:18px
-}
+.note{color:var(--muted);font-size:12px;text-align:center;line-height:1.8;margin-top:22px}
 
+/* الإعدادات */
+.settings-section{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:15px;padding:17px;margin-bottom:15px
+}
+.settings-section h2{font-size:17px;margin:0 0 5px}
+.settings-description{font-size:12px;color:var(--muted);margin:0 0 15px;line-height:1.8}
+.setting-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;padding:13px 0;border-bottom:1px solid #ffffff0d
+}
+.setting-row:last-child{border-bottom:0}
+.setting-info{min-width:0;flex:1}
+.setting-title{font-size:14px;font-weight:600}
+.setting-subtitle{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.6}
+.switch{position:relative;width:44px;height:25px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.switch-slider{
+  position:absolute;inset:0;background:#3b3d46;border-radius:30px;
+  transition:.2s;cursor:pointer
+}
+.switch-slider:before{
+  content:"";position:absolute;width:19px;height:19px;
+  right:3px;top:3px;background:white;border-radius:50%;transition:.2s
+}
+.switch input:checked + .switch-slider{background:var(--accent2)}
+.switch input:checked + .switch-slider:before{transform:translateX(-19px)}
+.setting-select,.setting-number{
+  background:var(--panel2);color:white;border:1px solid var(--border);
+  border-radius:9px;padding:9px;max-width:155px
+}
+.setting-range{width:130px;accent-color:var(--accent)}
+.plugin-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px
+}
+.plugin-item{
+  background:#1d1f26;border:1px solid var(--border);
+  border-radius:11px;padding:12px;display:flex;align-items:center;gap:9px
+}
+.plugin-icon{font-size:20px}
+.plugin-text{flex:1;min-width:0}
+.plugin-name{font-size:12px;font-weight:600}
+.plugin-note{font-size:10px;color:var(--muted);margin-top:3px}
+.settings-message{
+  background:#242033;border:1px solid #44366b;border-radius:10px;
+  padding:12px;color:#cfc4ff;font-size:12px;line-height:1.8;margin-top:12px
+}
+.settings-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.settings-action{
+  border:1px solid var(--border);background:var(--panel2);
+  color:white;padding:10px 13px;border-radius:9px;font-size:12px
+}
+.settings-action.danger{border-color:#713b45;color:#ffb5bd}
+.settings-footer{font-size:11px;color:var(--muted);text-align:center;margin:25px 0}
+
+/* أدوات الحاسبة والمستندات */
+.tool-input,.tool-textarea{
+  width:100%;background:#101114;color:white;
+  border:1px solid var(--border);border-radius:10px;
+  padding:12px;outline:none;margin:8px 0
+}
+.tool-input:focus,.tool-textarea:focus{border-color:var(--accent)}
+.tool-textarea{min-height:150px;resize:vertical;line-height:1.8}
+.tool-button{
+  background:var(--accent2);color:white;border:0;
+  border-radius:9px;padding:10px 15px;margin:5px 0
+}
+.tool-result{
+  background:#101114;border:1px solid var(--border);
+  border-radius:10px;padding:13px;margin-top:10px;
+  min-height:43px;overflow-wrap:anywhere
+}
+.tool-hint{font-size:11px;color:var(--muted);line-height:1.8}
+.tool-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tool-row .tool-input{flex:1;min-width:120px}
+
+/* الموبايل */
 @media(max-width:700px){
   .sidebar{position:fixed;right:0;top:0;bottom:0;transform:translateX(105%);width:280px}
   .sidebar.open{transform:translateX(0)}
@@ -234,30 +301,25 @@ button{cursor:pointer}
   .chat-area{padding:18px 13px}
   .composer-wrap{padding:10px 12px 12px}
   .welcome h1{font-size:25px}
-  .suggestions{grid-template-columns:1fr}
+  .suggestions,.plugin-grid{grid-template-columns:1fr}
   .plans{grid-template-columns:1fr}
   .page{padding:16px 12px 35px}
   .page-header h1{font-size:24px}
   .input-box{gap:6px;padding:9px}
   .media-actions{gap:5px}
   .media-btn,.send-btn{width:36px;height:36px;min-width:36px}
+  .setting-select{max-width:130px}
 }
 </style>
 
-<script
-  defer
-  crossorigin="anonymous"
-  src="https://sure-ibex-6256.clerk.accounts.dev/npm/@clerk/ui@1/dist/ui.browser.js"
-  type="text/javascript"
-></script>
+<script defer crossorigin="anonymous"
+src="https://sure-ibex-6256.clerk.accounts.dev/npm/@clerk/ui@1/dist/ui.browser.js"
+type="text/javascript"></script>
 
-<script
-  defer
-  crossorigin="anonymous"
-  data-clerk-publishable-key="pk_test_c3VyZS1pYmV4LTYyNTYuY2xlcmsuYWNjb3VudHMuZGV2JA"
-  src="https://sure-ibex-6256.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js"
-  type="text/javascript"
-></script>
+<script defer crossorigin="anonymous"
+data-clerk-publishable-key="pk_test_c3VyZS1pYmV4LTYyNTYuY2xlcmsuYWNjb3VudHMuZGV2JA"
+src="https://sure-ibex-6256.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js"
+type="text/javascript"></script>
 </head>
 
 <body>
@@ -268,8 +330,7 @@ button{cursor:pointer}
       <div>Gaeel <span>AI</span></div>
     </div>
 
-    <button class="new-chat" id="newChat"><span>＋</span> محادثة جديدة</button>
-
+    <button class="new-chat" id="newChat">＋ محادثة جديدة</button>
     <div class="section-label">المحادثات السابقة</div>
     <div class="history" id="history">
       <div class="empty-history">لا توجد محادثات بعد</div>
@@ -293,14 +354,9 @@ button{cursor:pointer}
           <div class="model-status" id="topStatus">مساعدك الذكي</div>
         </div>
       </div>
-
       <div class="top-actions">
-        <button class="auth-btn" id="signInBtn" type="button">
-          تسجيل الدخول
-        </button>
-
+        <button class="auth-btn" id="signInBtn" type="button">تسجيل الدخول</button>
         <div id="clerkUserButton"></div>
-
         <button class="icon-btn" id="newTop" title="محادثة جديدة">＋</button>
       </div>
     </header>
@@ -321,15 +377,14 @@ button{cursor:pointer}
       </div>
     </section>
 
+    <!-- الاشتراكات -->
     <section class="page" id="plansPage">
       <div class="page-container">
-        <button class="back-button" id="backChat">← العودة إلى المحادثة</button>
-
+        <button class="back-button" id="backFromPlans">← العودة إلى المحادثة</button>
         <div class="page-header">
           <h1>اختر باقتك في <span style="color:#a991ff">Gaeel AI</span></h1>
           <p>ابدأ مجانًا، أو انتقل إلى تجربة Plus الأقوى.</p>
         </div>
-
         <div class="current-plan" id="currentPlan">باقتك الحالية: Gaeel Free</div>
 
         <div class="plans">
@@ -357,45 +412,237 @@ button{cursor:pointer}
               <li>أولوية أعلى في معالجة الطلبات</li>
               <li>استجابات أسرع حسب توفر الخدمة</li>
               <li>إمكانات متقدمة عند تفعيلها</li>
-              <li>تجربة محسّنة للمستخدم</li>
             </ul>
             <button class="plan-button primary" id="plusButton">اشترك الآن</button>
           </article>
         </div>
-
-        <p class="note">
-          الأسعار والمزايا المعروضة توضيحية في هذه النسخة التجريبية.
-          زر الاشتراك لا ينفّذ دفعًا حقيقيًا بعد. سيتم تفعيل الدفع بعد ربط بوابة دفع آمنة.
-        </p>
+        <p class="note">الأسعار والمزايا توضيحية. الدفع الإلكتروني غير مفعّل في هذه النسخة.</p>
       </div>
     </section>
 
+    <!-- الإعدادات -->
+    <section class="page" id="settingsPage">
+      <div class="page-container">
+        <button class="back-button" id="backFromSettings">← العودة إلى المحادثة</button>
+        <div class="page-header">
+          <h1>إعدادات <span style="color:#a991ff">Gaeel AI</span></h1>
+          <p>تحكم في الصوت والأدوات وتجربة الاستخدام.</p>
+        </div>
+
+        <div class="settings-section">
+          <h2>🔊 إعدادات الصوت</h2>
+          <p class="settings-description">اجعل Gaeel AI يقرأ إجاباته لك بصوت مسموع.</p>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">القراءة الصوتية التلقائية</div>
+              <div class="setting-subtitle">قراءة ردود Gaeel AI تلقائيًا بعد وصولها.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="autoSpeak">
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">الصوت المستخدم</div>
+              <div class="setting-subtitle">الأصوات المتاحة في جهازك أو متصفحك.</div>
+            </div>
+            <select class="setting-select" id="voiceSelect">
+              <option value="">الصوت الافتراضي</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-title">سرعة الكلام</div>
+              <div class="setting-subtitle">سرعة قراءة الإجابات الصوتية.</div>
+            </div>
+            <input class="setting-range" id="speechRate" type="range" min="0.7" max="1.3" step="0.1" value="1">
+            <span id="rateValue">1x</span>
+          </div>
+
+          <div class="settings-actions">
+            <button class="settings-action" id="testVoice">▶ تجربة الصوت</button>
+            <button class="settings-action" id="stopVoice">■ إيقاف الصوت</button>
+          </div>
+          <div class="settings-message">
+            يعتمد الصوت العربي على الأصوات المثبتة في جهازك والمتصفح. قد تختلف جودة الأصوات من جهاز إلى آخر.
+          </div>
+        </div>
+
+        <!-- الحاسبة -->
+        <div class="settings-section">
+          <h2>🧮 الحاسبة</h2>
+          <p class="settings-description">حاسبة محلية تعمل داخل الموقع دون API.</p>
+          <input class="tool-input" id="calculatorInput" type="text"
+            inputmode="decimal" placeholder="مثال: (25 + 5) × 3">
+          <div class="tool-row">
+            <button class="tool-button" id="calculateBtn">احسب النتيجة</button>
+            <button class="settings-action" id="clearCalculator">مسح</button>
+          </div>
+          <div class="tool-result" id="calculatorResult">النتيجة ستظهر هنا.</div>
+          <p class="tool-hint">يدعم + و - و * و / و % و ^ والأقواس. استخدم * للضرب و / للقسمة.</p>
+        </div>
+
+        <!-- إنشاء المستندات -->
+        <div class="settings-section">
+          <h2>📝 إنشاء المستندات</h2>
+          <p class="settings-description">اكتب محتوى واحفظه على جهازك كملف TXT أو Markdown دون API.</p>
+          <input class="tool-input" id="documentName" type="text" placeholder="اسم الملف">
+          <textarea class="tool-textarea" id="documentContent" placeholder="اكتب محتوى المستند هنا..."></textarea>
+          <div class="tool-row">
+            <select class="setting-select" id="documentFormat">
+              <option value="txt">ملف نصي TXT</option>
+              <option value="md">ملف Markdown MD</option>
+            </select>
+            <button class="tool-button" id="downloadDocument">تنزيل المستند</button>
+          </div>
+          <p class="tool-hint">هذه الأداة تنشئ ملفات TXT وMD فقط. لا تنشئ ملفات Word أو PDF في الوقت الحالي.</p>
+        </div>
+
+        <div class="settings-section">
+          <h2>🧩 المكونات الإضافية</h2>
+          <p class="settings-description">هذه الخيارات تحفظ تفضيلاتك. بعض الميزات تحتاج ربط خدمات إضافية قبل أن تعمل.</p>
+
+          <div class="plugin-grid">
+            <div class="plugin-item">
+              <span class="plugin-icon">🌐</span>
+              <div class="plugin-text"><div class="plugin-name">البحث في الإنترنت</div><div class="plugin-note">غير مفعّل بعد: يحتاج خدمة بحث</div></div>
+              <label class="switch"><input type="checkbox" data-plugin="webSearch"><span class="switch-slider"></span></label>
+            </div>
+            <div class="plugin-item">
+              <span class="plugin-icon">🎨</span>
+              <div class="plugin-text"><div class="plugin-name">توليد الصور</div><div class="plugin-note">غير مفعّل بعد: يحتاج نموذج صور</div></div>
+              <label class="switch"><input type="checkbox" data-plugin="imageGeneration"><span class="switch-slider"></span></label>
+            </div>
+            <div class="plugin-item">
+              <span class="plugin-icon">📄</span>
+              <div class="plugin-text"><div class="plugin-name">قراءة ملفات PDF وWord</div><div class="plugin-note">غير مفعّل بعد: يحتاج معالجة الملفات</div></div>
+              <label class="switch"><input type="checkbox" data-plugin="documents"><span class="switch-slider"></span></label>
+            </div>
+            <div class="plugin-item">
+              <span class="plugin-icon">📊</span>
+              <div class="plugin-text"><div class="plugin-name">تحليل البيانات والجداول</div><div class="plugin-note">تفضيل محفوظ فقط</div></div>
+              <label class="switch"><input type="checkbox" data-plugin="dataAnalysis"><span class="switch-slider"></span></label>
+            </div>
+            <div class="plugin-item">
+              <span class="plugin-icon">🧮</span>
+              <div class="plugin-text"><div class="plugin-name">الحاسبة</div><div class="plugin-note">متاحة محليًا في الإعدادات</div></div>
+              <label class="switch"><input type="checkbox" data-plugin="calculator"><span class="switch-slider"></span></label>
+            </div>
+            <div class="plugin-item">
+              <span class="plugin-icon">🌍</span>
+              <div class="plugin-text"><div class="plugin-name">الترجمة</div><div class="plugin-note">اختصار يستخدم نموذج المحادثة</div></div>
+              <label class="switch"><input type="checkbox" data-plugin="translation"><span class="switch-slider"></span></label>
+            </div>
+            <div class="plugin-item">
+              <span class="plugin-icon">🎙️</span>
+              <div class="plugin-text"><div class="plugin-name">المحادثة الصوتية</div><div class="plugin-note">قراءة الردود بالصوت متاحة</div></div>
+              <label class="switch"><input type="checkbox" data-plugin="voiceChat"><span class="switch-slider"></span></label>
+            </div>
+            <div class="plugin-item">
+              <span class="plugin-icon">📷</span>
+              <div class="plugin-text"><div class="plugin-name">تحليل الصور</div><div class="plugin-note">يعتمد على إعداد نموذج الرؤية في الخادم</div></div>
+              <label class="switch"><input type="checkbox" data-plugin="vision"><span class="switch-slider"></span></label>
+            </div>
+            <div class="plugin-item">
+              <span class="plugin-icon">📝</span>
+              <div class="plugin-text"><div class="plugin-name">إنشاء المستندات</div><div class="plugin-note">إنشاء TXT وMD محليًا متاح</div></div>
+              <label class="switch"><input type="checkbox" data-plugin="documentsCreate"><span class="switch-slider"></span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h2>💻 أدوات الأكواد والبرمجة</h2>
+          <p class="settings-description">تفضيلات مساعد البرمجة. الاختصار البرمجي في المحادثة يستخدم نموذجك الحالي.</p>
+          <div class="plugin-grid">
+            <div class="plugin-item">
+              <span class="plugin-icon">⌨️</span>
+              <div class="plugin-text"><div class="plugin-name">كتابة الأكواد</div><div class="plugin-note">اختصار للمساعد الحالي</div></div>
+              <label class="switch"><input type="checkbox" data-plugin="codeWriting"><span class="switch-slider"></span></label>
+            </div>
+            <div class="plugin-item">
+              <span class="plugin-icon">🛠️</span>
+              <div class="plugin-text"><div class="plugin-name">تصحيح الأخطاء</div><div class="plugin-note">تفضيل برمجي</div></div>
+              <label class="switch"><input type="checkbox" data-plugin="debugging"><span class="switch-slider"></span></label>
+            </div>
+            <div class="plugin-item">
+              <span class="plugin-icon">⚡</span>
+              <div class="plugin-text"><div class="plugin-name">تحسين الأكواد</div><div class="plugin-note">تفضيل برمجي</div></div>
+              <label class="switch"><input type="checkbox" data-plugin="codeOptimization"><span class="switch-slider"></span></label>
+            </div>
+            <div class="plugin-item">
+              <span class="plugin-icon">🌐</span>
+              <div class="plugin-text"><div class="plugin-name">إنشاء المواقع</div><div class="plugin-note">اختصار مساعد برمجي</div></div>
+              <label class="switch"><input type="checkbox" data-plugin="webDevelopment"><span class="switch-slider"></span></label>
+            </div>
+            <div class="plugin-item">
+              <span class="plugin-icon">📱</span>
+              <div class="plugin-text"><div class="plugin-name">تطوير التطبيقات</div><div class="plugin-note">تفضيل برمجي</div></div>
+              <label class="switch"><input type="checkbox" data-plugin="appDevelopment"><span class="switch-slider"></span></label>
+            </div>
+            <div class="plugin-item">
+              <span class="plugin-icon">🐍</span>
+              <div class="plugin-text"><div class="plugin-name">لغة Python</div><div class="plugin-note">تفضيل برمجي</div></div>
+              <label class="switch"><input type="checkbox" data-plugin="python"><span class="switch-slider"></span></label>
+            </div>
+            <div class="plugin-item">
+              <span class="plugin-icon">⚛️</span>
+              <div class="plugin-text"><div class="plugin-name">React</div><div class="plugin-note">تفضيل برمجي</div></div>
+              <label class="switch"><input type="checkbox" data-plugin="react"><span class="switch-slider"></span></label>
+            </div>
+            <div class="plugin-item">
+              <span class="plugin-icon">🔍</span>
+              <div class="plugin-text"><div class="plugin-name">مراجعة الأكواد</div><div class="plugin-note">تفضيل برمجي</div></div>
+              <label class="switch"><input type="checkbox" data-plugin="codeReview"><span class="switch-slider"></span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h2>🛡️ الخصوصية والبيانات</h2>
+          <p class="settings-description">إدارة المحادثات المحفوظة على هذا الجهاز.</p>
+          <div class="settings-actions">
+            <button class="settings-action danger" id="settingsClearHistory">حذف جميع المحادثات</button>
+            <button class="settings-action" id="settingsStopSpeech">إيقاف الصوت الحالي</button>
+          </div>
+        </div>
+
+        <div class="settings-footer">Gaeel AI • إعدادات التطبيق</div>
+      </div>
+    </section>
+
+    <!-- صندوق الكتابة -->
     <footer class="composer-wrap" id="composerWrap">
       <div class="composer">
-
         <div class="image-preview" id="imagePreview">
           <img id="previewImage" alt="معاينة الصورة">
           <div class="preview-info">
             <div class="preview-title">الصورة جاهزة للإرسال</div>
             <div class="preview-subtitle">يمكنك كتابة سؤال عنها أو إرسالها مباشرة</div>
           </div>
-          <button class="remove-image" id="removeImage" type="button" title="إزالة الصورة">✕</button>
+          <button class="remove-image" id="removeImage" type="button">✕</button>
+        </div>
+
+        <div class="quick-tools">
+          <button class="quick-tool" id="translateTool" type="button">🌍 ترجمة</button>
+          <button class="quick-tool" id="codeTool" type="button">💻 مساعدة برمجية</button>
+          <button class="quick-tool" id="explainCodeTool" type="button">🛠️ تصحيح كود</button>
         </div>
 
         <div class="input-box">
-
           <div class="media-actions">
-            <button class="media-btn" id="chooseImageBtn" type="button" title="اختيار صورة من الجهاز">▧</button>
-            <button class="media-btn" id="cameraBtn" type="button" title="التقاط صورة بالكاميرا">📷</button>
+            <button class="media-btn" id="chooseImageBtn" type="button" title="اختيار صورة">▧</button>
+            <button class="media-btn" id="cameraBtn" type="button" title="الكاميرا">📷</button>
           </div>
-
           <input id="imagePicker" type="file" accept="image/*">
           <input id="cameraPicker" type="file" accept="image/*" capture="environment">
-
           <textarea id="prompt" rows="1" placeholder="اكتب رسالتك إلى Gaeel AI..."></textarea>
           <button class="send-btn" id="sendBtn" title="إرسال">↑</button>
         </div>
-
         <div class="disclaimer">قد يخطئ Gaeel AI أحياناً، لذا تحقق من المعلومات المهمة.</div>
       </div>
     </footer>
@@ -403,363 +650,246 @@ button{cursor:pointer}
 </div>
 
 <script>
-/* =========================
-   عناصر الصفحة
-========================= */
-const promptInput = document.getElementById("prompt");
-const sendBtn = document.getElementById("sendBtn");
-const messagesEl = document.getElementById("messages");
-const historyEl = document.getElementById("history");
-const chatArea = document.getElementById("chatArea");
-const plansPage = document.getElementById("plansPage");
-const composerWrap = document.getElementById("composerWrap");
+/* عناصر الصفحة */
+const promptInput=document.getElementById("prompt");
+const sendBtn=document.getElementById("sendBtn");
+const messagesEl=document.getElementById("messages");
+const historyEl=document.getElementById("history");
+const chatArea=document.getElementById("chatArea");
+const plansPage=document.getElementById("plansPage");
+const settingsPage=document.getElementById("settingsPage");
+const composerWrap=document.getElementById("composerWrap");
 
-const imagePicker = document.getElementById("imagePicker");
-const cameraPicker = document.getElementById("cameraPicker");
-const imagePreview = document.getElementById("imagePreview");
-const previewImage = document.getElementById("previewImage");
-const chooseImageBtn = document.getElementById("chooseImageBtn");
-const cameraBtn = document.getElementById("cameraBtn");
-const removeImageBtn = document.getElementById("removeImage");
+const imagePicker=document.getElementById("imagePicker");
+const cameraPicker=document.getElementById("cameraPicker");
+const imagePreview=document.getElementById("imagePreview");
+const previewImage=document.getElementById("previewImage");
+const chooseImageBtn=document.getElementById("chooseImageBtn");
+const cameraBtn=document.getElementById("cameraBtn");
+const removeImageBtn=document.getElementById("removeImage");
 
-let selectedImage = null;
-let conversations = [];
-let currentId = null;
-let busy = false;
-let currentPage = "chat";
+let selectedImage=null;
+let conversations=[];
+let currentId=null;
+let busy=false;
+let currentPage="chat";
+let clerkReady=false;
+let userButtonMounted=false;
 
-/* =========================
-   إعداد Clerk
-========================= */
-let clerkReady = false;
-let userButtonMounted = false;
+/* التخزين */
+try{
+  conversations=JSON.parse(localStorage.getItem("gaeel_conversations")||"[]");
+  if(!Array.isArray(conversations))conversations=[];
+}catch{conversations=[]}
 
-function updateAuthUI() {
-  if (!clerkReady || !window.Clerk) return;
+let selectedPlan=localStorage.getItem("gaeel_plan")||"free";
 
-  const signInBtn = document.getElementById("signInBtn");
-  const userButton = document.getElementById("clerkUserButton");
-  const user = window.Clerk.user;
-
-  if (window.Clerk.isSignedIn) {
-    signInBtn.style.display = "none";
-    userButton.style.display = "flex";
-
-    if (!userButtonMounted) {
-      try {
-        window.Clerk.mountUserButton(userButton);
-        userButtonMounted = true;
-      } catch (error) {
-        console.error("UserButton error:", error);
-      }
-    }
-
-    const name = user?.firstName || user?.username || "مستخدم";
-    document.getElementById("topStatus").textContent = "مرحباً " + name;
-  } else {
-    signInBtn.style.display = "block";
-    userButton.style.display = "none";
-    document.getElementById("topStatus").textContent = "مساعدك الذكي";
-  }
-
-  if (selectedPlan === "plus") {
-    document.getElementById("topStatus").textContent += " • Plus تجريبي";
-  }
-}
-
-async function initializeClerk() {
-  try {
-    if (!window.Clerk) {
-      throw new Error("Clerk SDK لم يتم تحميله.");
-    }
-
-    await window.Clerk.load({
-      ui: {
-        ClerkUI: window.__internal_ClerkUICtor
-      }
-    });
-
-    clerkReady = true;
-    updateAuthUI();
-
-    window.Clerk.addListener(() => {
-      updateAuthUI();
-    });
-
-    console.log("Clerk initialized successfully");
-
-  } catch (error) {
-    console.error("Clerk initialization error:", error);
-    document.getElementById("topStatus").textContent =
-      "تعذر تحميل نظام الحسابات";
-  }
-}
-
-document.getElementById("signInBtn").onclick = () => {
-  if (!clerkReady || !window.Clerk) {
-    alert("نظام الحسابات لا يزال قيد التحميل، حاول بعد قليل.");
-    return;
-  }
-
-  window.Clerk.openSignIn();
-};
-
-/* =========================
-   المحادثات والتخزين
-========================= */
-try {
-  conversations = JSON.parse(
-    localStorage.getItem("gaeel_conversations") || "[]"
-  );
-
-  if (!Array.isArray(conversations)) conversations = [];
-} catch {
-  conversations = [];
-}
-
-let selectedPlan = localStorage.getItem("gaeel_plan") || "free";
-
-function save() {
-  try {
-    localStorage.setItem(
-      "gaeel_conversations",
-      JSON.stringify(conversations)
-    );
-  } catch (error) {
-    console.error("Conversation storage error:", error);
+function save(){
+  try{
+    localStorage.setItem("gaeel_conversations",JSON.stringify(conversations));
+  }catch(error){
+    console.error(error);
     alert("مساحة حفظ المحادثات ممتلئة. قد تحتاج إلى حذف بعض المحادثات القديمة.");
   }
 }
-
-function savePlan() {
-  localStorage.setItem("gaeel_plan", selectedPlan);
+function savePlan(){
+  localStorage.setItem("gaeel_plan",selectedPlan);
   updatePlanDisplay();
 }
 
-function updatePlanDisplay() {
-  const isPlus = selectedPlan === "plus";
+/* Clerk */
+function updateAuthUI(){
+  if(!clerkReady||!window.Clerk)return;
+  const signInBtn=document.getElementById("signInBtn");
+  const userButton=document.getElementById("clerkUserButton");
+  const user=window.Clerk.user;
 
-  document.getElementById("currentPlan").textContent =
-    "باقتك الحالية: " +
-    (isPlus ? "Gaeel Plus (تجريبي)" : "Gaeel Free");
-
-  document.getElementById("freeButton").textContent =
-    isPlus ? "العودة إلى الباقة المجانية" : "باقتك الحالية";
-
-  document.getElementById("freeButton").disabled = !isPlus;
-
-  document.getElementById("plusButton").textContent =
-    isPlus ? "أنت تستخدم Plus تجريبيًا" : "اشترك الآن";
-
-  document.getElementById("plusButton").disabled = isPlus;
-
-  if (clerkReady) updateAuthUI();
+  if(window.Clerk.isSignedIn){
+    signInBtn.style.display="none";
+    userButton.style.display="flex";
+    if(!userButtonMounted){
+      try{
+        window.Clerk.mountUserButton(userButton);
+        userButtonMounted=true;
+      }catch(error){console.error("UserButton error:",error)}
+    }
+    const name=user?.firstName||user?.username||"مستخدم";
+    document.getElementById("topStatus").textContent="مرحباً "+name;
+  }else{
+    signInBtn.style.display="block";
+    userButton.style.display="none";
+    document.getElementById("topStatus").textContent="مساعدك الذكي";
+  }
+  if(selectedPlan==="plus"){
+    document.getElementById("topStatus").textContent+=" • Plus تجريبي";
+  }
 }
+async function initializeClerk(){
+  try{
+    if(!window.Clerk)throw new Error("Clerk SDK لم يتم تحميله.");
+    await window.Clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor}});
+    clerkReady=true;
+    updateAuthUI();
+    window.Clerk.addListener(updateAuthUI);
+    console.log("Clerk initialized");
+  }catch(error){
+    console.error("Clerk initialization error:",error);
+    document.getElementById("topStatus").textContent="تعذر تحميل نظام الحسابات";
+  }
+}
+document.getElementById("signInBtn").onclick=()=>{
+  if(!clerkReady||!window.Clerk){
+    alert("نظام الحسابات لا يزال قيد التحميل، حاول بعد قليل.");
+    return;
+  }
+  window.Clerk.openSignIn();
+};
 
-/* =========================
-   الصور والكاميرا
-========================= */
-function showImagePreview(dataUrl) {
-  selectedImage = dataUrl;
-  previewImage.src = dataUrl;
+/* الباقات */
+function updatePlanDisplay(){
+  const isPlus=selectedPlan==="plus";
+  document.getElementById("currentPlan").textContent=
+    "باقتك الحالية: "+(isPlus?"Gaeel Plus (تجريبي)":"Gaeel Free");
+  document.getElementById("freeButton").textContent=
+    isPlus?"العودة إلى الباقة المجانية":"باقتك الحالية";
+  document.getElementById("freeButton").disabled=!isPlus;
+  document.getElementById("plusButton").textContent=
+    isPlus?"أنت تستخدم Plus تجريبيًا":"اشترك الآن";
+  document.getElementById("plusButton").disabled=isPlus;
+  if(clerkReady)updateAuthUI();
+}
+document.getElementById("freeButton").onclick=()=>{
+  if(selectedPlan==="plus"&&confirm("هل تريد العودة إلى الباقة المجانية؟")){
+    selectedPlan="free";savePlan();
+    alert("تم اختيار الباقة المجانية تجريبيًا.");
+  }
+};
+document.getElementById("plusButton").onclick=()=>{
+  if(selectedPlan!=="plus"){
+    alert("الاشتراك المدفوع غير مفعّل بعد.\nسعر Gaeel Plus: 10.80 ريال شهريًا.");
+  }
+};
+
+/* التنقل */
+function closeSidebar(){
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+}
+function showPage(page){
+  currentPage=page;
+  const isChat=page==="chat";
+  chatArea.style.display=isChat?"block":"none";
+  composerWrap.style.display=isChat?"block":"none";
+  plansPage.classList.toggle("active",page==="plans");
+  settingsPage.classList.toggle("active",page==="settings");
+  if(page==="plans")updatePlanDisplay();
+  if(page==="settings")loadSettings();
+  closeSidebar();
+}
+document.getElementById("plansBtn").onclick=()=>showPage("plans");
+document.getElementById("settingsBtn").onclick=()=>showPage("settings");
+document.getElementById("backFromPlans").onclick=()=>showPage("chat");
+document.getElementById("backFromSettings").onclick=()=>showPage("chat");
+
+/* الصور */
+function showImagePreview(dataUrl){
+  selectedImage=dataUrl;
+  previewImage.src=dataUrl;
   imagePreview.classList.add("show");
 }
-
-function clearSelectedImage() {
-  selectedImage = null;
+function clearSelectedImage(){
+  selectedImage=null;
   previewImage.removeAttribute("src");
   imagePreview.classList.remove("show");
-  imagePicker.value = "";
-  cameraPicker.value = "";
+  imagePicker.value="";
+  cameraPicker.value="";
 }
+removeImageBtn.onclick=clearSelectedImage;
+chooseImageBtn.onclick=()=>{if(!busy)imagePicker.click()};
+cameraBtn.onclick=()=>{if(!busy)cameraPicker.click()};
 
-removeImageBtn.onclick = clearSelectedImage;
-
-chooseImageBtn.onclick = () => {
-  if (busy) return;
-  imagePicker.click();
-};
-
-cameraBtn.onclick = () => {
-  if (busy) return;
-  cameraPicker.click();
-};
-
-/*
-  ضغط الصورة قبل إرسالها:
-  - تقليل أبعادها إلى 1200 بكسل كحد أقصى.
-  - تحويلها إلى JPEG.
-  - تقليل حجم البيانات المرسلة للخادم.
-*/
-function compressImage(file) {
-  return new Promise((resolve, reject) => {
-    if (!file || !file.type.startsWith("image/")) {
-      reject(new Error("الملف المختار ليس صورة."));
-      return;
+function compressImage(file){
+  return new Promise((resolve,reject)=>{
+    if(!file||!file.type.startsWith("image/")){
+      reject(new Error("الملف المختار ليس صورة."));return;
     }
-
-    const objectUrl = URL.createObjectURL(file);
-    const img = new Image();
-
-    img.onload = () => {
-      try {
-        const maxDimension = 1200;
-        const scale = Math.min(
-          1,
-          maxDimension / Math.max(img.width, img.height)
-        );
-
-        const width = Math.round(img.width * scale);
-        const height = Math.round(img.height * scale);
-
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, width, height);
-
+    const objectUrl=URL.createObjectURL(file);
+    const img=new Image();
+    img.onload=()=>{
+      try{
+        const maxDimension=1200;
+        const scale=Math.min(1,maxDimension/Math.max(img.width,img.height));
+        const width=Math.round(img.width*scale);
+        const height=Math.round(img.height*scale);
+        const canvas=document.createElement("canvas");
+        canvas.width=width;canvas.height=height;
+        canvas.getContext("2d").drawImage(img,0,0,width,height);
         URL.revokeObjectURL(objectUrl);
-
-        canvas.toBlob(blob => {
-          if (!blob) {
-            reject(new Error("تعذر تجهيز الصورة."));
-            return;
+        canvas.toBlob(blob=>{
+          if(!blob){reject(new Error("تعذر تجهيز الصورة."));return}
+          if(blob.size>700*1024){
+            reject(new Error("حجم الصورة بعد الضغط كبير. اختر صورة أصغر."));return;
           }
-
-          if (blob.size > 700 * 1024) {
-            reject(new Error("حجم الصورة بعد الضغط كبير. اختر صورة أصغر."));
-            return;
-          }
-
-          const reader = new FileReader();
-
-          reader.onload = () => resolve(reader.result);
-          reader.onerror = () => reject(new Error("تعذر قراءة الصورة."));
+          const reader=new FileReader();
+          reader.onload=()=>resolve(reader.result);
+          reader.onerror=()=>reject(new Error("تعذر قراءة الصورة."));
           reader.readAsDataURL(blob);
-
-        }, "image/jpeg", 0.72);
-
-      } catch (error) {
+        },"image/jpeg",0.72);
+      }catch(error){
         URL.revokeObjectURL(objectUrl);
         reject(new Error("تعذر تجهيز الصورة."));
       }
     };
-
-    img.onerror = () => {
+    img.onerror=()=>{
       URL.revokeObjectURL(objectUrl);
       reject(new Error("تعذر فتح الصورة."));
     };
-
-    img.src = objectUrl;
+    img.src=objectUrl;
   });
 }
-
-async function handleImageSelection(file) {
-  if (!file) return;
-
-  try {
-    chooseImageBtn.disabled = true;
-    cameraBtn.disabled = true;
-
-    const dataUrl = await compressImage(file);
+async function handleImageSelection(file){
+  if(!file)return;
+  try{
+    chooseImageBtn.disabled=true;cameraBtn.disabled=true;
+    const dataUrl=await compressImage(file);
     showImagePreview(dataUrl);
-
-  } catch (error) {
-    alert(error.message || "حدث خطأ أثناء اختيار الصورة.");
-  } finally {
-    chooseImageBtn.disabled = false;
-    cameraBtn.disabled = false;
-    imagePicker.value = "";
-    cameraPicker.value = "";
+  }catch(error){
+    alert(error.message||"حدث خطأ أثناء اختيار الصورة.");
+  }finally{
+    chooseImageBtn.disabled=false;cameraBtn.disabled=false;
+    imagePicker.value="";cameraPicker.value="";
   }
 }
+imagePicker.addEventListener("change",()=>handleImageSelection(imagePicker.files?.[0]));
+cameraPicker.addEventListener("change",()=>handleImageSelection(cameraPicker.files?.[0]));
 
-imagePicker.addEventListener("change", () => {
-  handleImageSelection(imagePicker.files?.[0]);
-});
-
-cameraPicker.addEventListener("change", () => {
-  handleImageSelection(cameraPicker.files?.[0]);
-});
-
-/* =========================
-   التنقل بين الصفحات
-========================= */
-function showPage(page) {
-  currentPage = page;
-
-  const isPlans = page === "plans";
-
-  plansPage.classList.toggle("active", isPlans);
-  chatArea.style.display = isPlans ? "none" : "block";
-  composerWrap.style.display = isPlans ? "none" : "block";
-
-  if (isPlans) updatePlanDisplay();
-
-  closeSidebar();
+/* المحادثات */
+function currentChat(){return conversations.find(c=>c.id===currentId)}
+function createChat(){
+  currentId=Date.now().toString();
+  conversations.unshift({id:currentId,title:"محادثة جديدة",messages:[],updated:Date.now()});
+  clearSelectedImage();save();renderChat();renderHistory();
+  showPage("chat");promptInput.focus();
 }
-
-function currentChat() {
-  return conversations.find(c => c.id === currentId);
-}
-
-/* =========================
-   إنشاء المحادثات
-========================= */
-function createChat() {
-  currentId = Date.now().toString();
-
-  conversations.unshift({
-    id: currentId,
-    title: "محادثة جديدة",
-    messages: [],
-    updated: Date.now()
-  });
-
-  clearSelectedImage();
-  save();
-  renderChat();
-  renderHistory();
-  showPage("chat");
-  promptInput.focus();
-}
-
-function renderHistory() {
-  historyEl.innerHTML = "";
-
-  if (!conversations.length) {
-    historyEl.innerHTML =
-      '<div class="empty-history">لا توجد محادثات بعد</div>';
+function renderHistory(){
+  historyEl.innerHTML="";
+  if(!conversations.length){
+    historyEl.innerHTML='<div class="empty-history">لا توجد محادثات بعد</div>';
     return;
   }
-
-  conversations.forEach(chat => {
-    const btn = document.createElement("button");
-
-    btn.className =
-      "history-item" +
-      (chat.id === currentId ? " active" : "");
-
-    btn.textContent = chat.title || "محادثة جديدة";
-
-    btn.onclick = () => {
-      currentId = chat.id;
-      clearSelectedImage();
-      renderChat();
-      renderHistory();
-      showPage("chat");
+  conversations.forEach(chat=>{
+    const btn=document.createElement("button");
+    btn.className="history-item"+(chat.id===currentId?" active":"");
+    btn.textContent=chat.title||"محادثة جديدة";
+    btn.onclick=()=>{
+      currentId=chat.id;clearSelectedImage();
+      renderChat();renderHistory();showPage("chat");
     };
-
     historyEl.appendChild(btn);
   });
 }
-
-/* =========================
-   واجهة الترحيب
-========================= */
-function renderWelcome() {
-  messagesEl.innerHTML = `
+function renderWelcome(){
+  messagesEl.innerHTML=`
     <div class="welcome">
       <div class="welcome-logo">G</div>
       <h1>مرحباً بك في <span>Gaeel AI</span></h1>
@@ -771,364 +901,421 @@ function renderWelcome() {
         <button class="suggestion">🌍 علّمني شيئاً جديداً ومفيداً</button>
       </div>
     </div>`;
-
   attachSuggestions();
 }
-
-function renderChat() {
-  messagesEl.innerHTML = "";
-
-  const chat = currentChat();
-
-  if (!chat || !chat.messages.length) {
-    renderWelcome();
-    return;
-  }
-
-  chat.messages.forEach(m => {
-    addMessage(m.role, m.content, m.image || null);
-  });
-
+function renderChat(){
+  messagesEl.innerHTML="";
+  const chat=currentChat();
+  if(!chat||!chat.messages.length){renderWelcome();return}
+  chat.messages.forEach(m=>addMessage(m.role,m.content,m.image||null));
   scrollBottom();
 }
 
-/* =========================
-   عرض الرسائل
-========================= */
-function addMessage(role, content, image = null) {
-  const wrap = document.createElement("div");
-  wrap.className = "message " + role;
+/* الصوت */
+function getSettings(){
+  try{return JSON.parse(localStorage.getItem("gaeel_settings")||"{}")}
+  catch{return {}}
+}
+function saveSettings(settings){
+  try{localStorage.setItem("gaeel_settings",JSON.stringify(settings))}
+  catch(error){console.error("Settings save error:",error)}
+}
+function speakText(text){
+  const settings=getSettings();
+  if(!("speechSynthesis" in window)||!text)return;
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang="ar-SA";
+  utterance.rate=Number(settings.speechRate||1);
+  const voices=window.speechSynthesis.getVoices();
+  const chosen=voices.find(v=>v.name===settings.voiceName);
+  const arabic=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith("ar"));
+  if(chosen)utterance.voice=chosen;
+  else if(arabic)utterance.voice=arabic;
+  window.speechSynthesis.speak(utterance);
+}
+function stopSpeaking(){
+  if("speechSynthesis" in window)window.speechSynthesis.cancel();
+}
 
-  const avatar = document.createElement("div");
-  avatar.className = "avatar";
-  avatar.textContent = role === "user" ? "أنت" : "G";
-
-  const body = document.createElement("div");
-  body.className = "message-content";
-
-  const name = document.createElement("div");
-  name.className = "message-name";
-  name.textContent = role === "user" ? "أنت" : "Gaeel AI";
-
+/* عرض الرسائل */
+function addMessage(role,content,image=null){
+  const wrap=document.createElement("div");
+  wrap.className="message "+role;
+  const avatar=document.createElement("div");
+  avatar.className="avatar";
+  avatar.textContent=role==="user"?"أنت":"G";
+  const body=document.createElement("div");
+  body.className="message-content";
+  const name=document.createElement("div");
+  name.className="message-name";
+  name.textContent=role==="user"?"أنت":"Gaeel AI";
   body.appendChild(name);
 
-  if (image && typeof image === "string" && image.startsWith("data:image/")) {
-    const img = document.createElement("img");
-    img.className = "message-image";
-    img.src = image;
-    img.alt = "الصورة المرسلة";
-    img.loading = "lazy";
+  if(image&&typeof image==="string"&&image.startsWith("data:image/")){
+    const img=document.createElement("img");
+    img.className="message-image";img.src=image;
+    img.alt="الصورة المرسلة";img.loading="lazy";
     body.appendChild(img);
   }
-
-  if (content) {
-    const text = document.createElement("div");
-    text.className = "message-text";
-    text.textContent = content;
+  if(content){
+    const text=document.createElement("div");
+    text.className="message-text";text.textContent=content;
     body.appendChild(text);
   }
 
-  if (role === "assistant") {
-    const tools = document.createElement("div");
-    tools.className = "message-tools";
-
-    const copy = document.createElement("button");
-    copy.textContent = "نسخ الرد";
-
-    copy.onclick = async () => {
-      try {
+  if(role==="assistant"){
+    const tools=document.createElement("div");
+    tools.className="message-tools";
+    const copy=document.createElement("button");
+    copy.textContent="نسخ الرد";
+    copy.onclick=async()=>{
+      try{
         await navigator.clipboard.writeText(content);
-        copy.textContent = "تم النسخ";
-
-        setTimeout(() => {
-          copy.textContent = "نسخ الرد";
-        }, 1500);
-
-      } catch {
-        copy.textContent = "تعذر النسخ";
-      }
+        copy.textContent="تم النسخ";
+        setTimeout(()=>copy.textContent="نسخ الرد",1500);
+      }catch{copy.textContent="تعذر النسخ"}
     };
-
-    tools.appendChild(copy);
+    const read=document.createElement("button");
+    read.textContent="🔊 قراءة الرد";
+    read.onclick=()=>speakText(content);
+    const stop=document.createElement("button");
+    stop.textContent="■ إيقاف الصوت";
+    stop.onclick=stopSpeaking;
+    tools.append(copy,read,stop);
     body.appendChild(tools);
   }
-
-  wrap.append(avatar, body);
+  wrap.append(avatar,body);
   messagesEl.appendChild(wrap);
-
   return wrap;
 }
-
-/* =========================
-   مؤشر التفكير
-========================= */
-function showTyping() {
-  const wrap = document.createElement("div");
-
-  wrap.className = "message assistant";
-  wrap.id = "typing";
-
-  wrap.innerHTML = `
+function showTyping(){
+  const wrap=document.createElement("div");
+  wrap.className="message assistant";wrap.id="typing";
+  wrap.innerHTML=`
     <div class="avatar">G</div>
     <div class="message-content">
       <div class="message-name">Gaeel AI</div>
       <div class="typing">جاري التفكير...</div>
     </div>`;
-
-  messagesEl.appendChild(wrap);
-  scrollBottom();
+  messagesEl.appendChild(wrap);scrollBottom();
 }
+function scrollBottom(){chatArea.scrollTop=chatArea.scrollHeight}
 
-/* =========================
-   التمرير لأسفل
-========================= */
-function scrollBottom() {
-  chatArea.scrollTop = chatArea.scrollHeight;
-}
+/* الإعدادات وحفظ الخيارات */
+function loadSettings(){
+  const settings=getSettings();
+  document.getElementById("autoSpeak").checked=!!settings.autoSpeak;
+  document.getElementById("speechRate").value=settings.speechRate||1;
+  document.getElementById("rateValue").textContent=(settings.speechRate||1)+"x";
+  loadVoiceOptions(settings.voiceName||"");
 
-/* =========================
-   إرسال الرسائل والصور
-========================= */
-async function sendMessage() {
-  let content = promptInput.value.trim();
-  const imageToSend = selectedImage;
-
-  if (!content && !imageToSend) return;
-  if (busy || currentPage !== "chat") return;
-
-  if (imageToSend && !content) {
-    content = "حلل هذه الصورة واشرح لي ما الذي يظهر فيها.";
-  }
-
-  if (!clerkReady || !window.Clerk) {
-    alert("نظام الحسابات لا يزال قيد التحميل، حاول بعد قليل.");
-    return;
-  }
-
-  if (!window.Clerk.isSignedIn) {
-    window.Clerk.openSignIn();
-    return;
-  }
-
-  if (!currentId || !currentChat()) {
-    createChat();
-  }
-
-  const chat = currentChat();
-
-  chat.messages.push({
-    role: "user",
-    content,
-    image: imageToSend || null
+  document.querySelectorAll("[data-plugin]").forEach(input=>{
+    input.checked=!!(settings.plugins&&settings.plugins[input.dataset.plugin]);
   });
+}
+function loadVoiceOptions(selected){
+  const select=document.getElementById("voiceSelect");
+  if(!select)return;
+  const old=selected||select.value;
+  select.innerHTML='<option value="">الصوت الافتراضي</option>';
+  if(!("speechSynthesis" in window))return;
+  const voices=window.speechSynthesis.getVoices();
+  voices.forEach(voice=>{
+    const option=document.createElement("option");
+    option.value=voice.name;
+    option.textContent=voice.name+" ("+voice.lang+")";
+    select.appendChild(option);
+  });
+  select.value=old;
+}
+function updateSettingsFromUI(){
+  const old=getSettings();
+  const plugins={};
+  document.querySelectorAll("[data-plugin]").forEach(input=>{
+    plugins[input.dataset.plugin]=input.checked;
+  });
+  const settings={
+    ...old,
+    autoSpeak:document.getElementById("autoSpeak").checked,
+    voiceName:document.getElementById("voiceSelect").value,
+    speechRate:Number(document.getElementById("speechRate").value),
+    plugins
+  };
+  saveSettings(settings);
+}
+document.getElementById("autoSpeak").onchange=updateSettingsFromUI;
+document.getElementById("voiceSelect").onchange=updateSettingsFromUI;
+document.getElementById("speechRate").oninput=()=>{
+  document.getElementById("rateValue").textContent=
+    document.getElementById("speechRate").value+"x";
+  updateSettingsFromUI();
+};
+document.querySelectorAll("[data-plugin]").forEach(input=>{
+  input.addEventListener("change",updateSettingsFromUI);
+});
+document.getElementById("testVoice").onclick=()=>{
+  speakText("مرحباً بك في جاعل إيه آي. هذا اختبار للصوت العربي.");
+};
+document.getElementById("stopVoice").onclick=stopSpeaking;
+document.getElementById("settingsStopSpeech").onclick=stopSpeaking;
+document.getElementById("settingsClearHistory").onclick=()=>{
+  if(!confirm("هل تريد حذف جميع المحادثات المحفوظة؟"))return;
+  conversations=[];currentId=null;clearSelectedImage();
+  save();renderChat();renderHistory();showPage("chat");
+};
+if("speechSynthesis" in window){
+  window.speechSynthesis.onvoiceschanged=()=>loadVoiceOptions(getSettings().voiceName||"");
+}
 
-  if (chat.messages.length === 1) {
-    chat.title = imageToSend && !promptInput.value.trim()
-      ? "تحليل صورة"
-      : content.slice(0, 35);
+/* أدوات الترجمة والبرمجة */
+function prepareToolPrompt(instruction){
+  if(currentPage!=="chat")showPage("chat");
+  const existing=promptInput.value.trim();
+  promptInput.value=instruction+(existing?"\n\n"+existing:"");
+  resizeInput();
+  promptInput.focus();
+}
+document.getElementById("translateTool").onclick=()=>{
+  prepareToolPrompt(
+    "ترجم النص التالي ترجمة دقيقة وطبيعية. حافظ على المعنى والسياق والتنسيق. إذا لم أحدد اللغة المستهدفة فاسألني عنها أولاً:\n\n"
+  );
+};
+document.getElementById("codeTool").onclick=()=>{
+  prepareToolPrompt(
+    "ساعدني في كتابة الكود المطلوب. اشرح الحل باختصار، واكتب كوداً كاملاً قابلاً للاستخدام، واذكر أين أضعه:\n\n"
+  );
+};
+document.getElementById("explainCodeTool").onclick=()=>{
+  prepareToolPrompt(
+    "راجع الكود التالي، وابحث عن الأخطاء، ثم وضّح سببها وقدّم نسخة مصححة كاملة مع الحفاظ على الوظائف الموجودة:\n\n"
+  );
+};
+
+/* حاسبة آمنة دون eval */
+function calculateExpression(expression){
+  const input=String(expression)
+    .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/٫/g,".")
+    .replace(/×/g,"*")
+    .replace(/÷/g,"/")
+    .replace(/−/g,"-")
+    .replace(/\s+/g,"");
+
+  if(!input)throw new Error("اكتب العملية الحسابية أولاً.");
+  if(!/^[0-9+\-*/().%^]+$/.test(input))
+    throw new Error("توجد رموز غير مدعومة في العملية.");
+
+  let index=0;
+  function parseExpression(){
+    let value=parseTerm();
+    while(input[index]==="+"||input[index]==="-"){
+      const op=input[index++];
+      const right=parseTerm();
+      value=op==="+"?value+right:value-right;
+    }
+    return value;
+  }
+  function parseTerm(){
+    let value=parsePower();
+    while(["*","/","%"].includes(input[index])){
+      const op=input[index++];
+      const right=parsePower();
+      if((op==="/"||op==="%")&&right===0)
+        throw new Error("لا يمكن القسمة على صفر.");
+      if(op==="*")value*=right;
+      if(op==="/")value/=right;
+      if(op==="%")value%=right;
+    }
+    return value;
+  }
+  function parsePower(){
+    let value=parseUnary();
+    if(input[index]==="^"){
+      index++;
+      value=Math.pow(value,parsePower());
+    }
+    return value;
+  }
+  function parseUnary(){
+    if(input[index]==="+"){index++;return parseUnary()}
+    if(input[index]==="-"){index++;return -parseUnary()}
+    return parsePrimary();
+  }
+  function parsePrimary(){
+    if(input[index]==="("){
+      index++;
+      const value=parseExpression();
+      if(input[index]!==")")throw new Error("تحقق من الأقواس.");
+      index++;
+      return value;
+    }
+    const start=index;
+    while(/[0-9.]/.test(input[index]||""))index++;
+    if(start===index)throw new Error("تحقق من العملية الحسابية.");
+    const number=Number(input.slice(start,index));
+    if(!Number.isFinite(number))throw new Error("الرقم غير صحيح.");
+    return number;
   }
 
-  chat.updated = Date.now();
+  const result=parseExpression();
+  if(index!==input.length)throw new Error("تعذر فهم العملية الحسابية.");
+  if(!Number.isFinite(result))throw new Error("النتيجة خارج النطاق.");
+  return Number(result.toPrecision(12));
+}
+document.getElementById("calculateBtn").onclick=()=>{
+  const resultEl=document.getElementById("calculatorResult");
+  try{
+    const result=calculateExpression(document.getElementById("calculatorInput").value);
+    resultEl.textContent="النتيجة: "+result.toLocaleString("en-US");
+  }catch(error){
+    resultEl.textContent=error.message;
+  }
+};
+document.getElementById("calculatorInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter")document.getElementById("calculateBtn").click();
+});
+document.getElementById("clearCalculator").onclick=()=>{
+  document.getElementById("calculatorInput").value="";
+  document.getElementById("calculatorResult").textContent="النتيجة ستظهر هنا.";
+};
 
-  promptInput.value = "";
-  resizeInput();
-  clearSelectedImage();
+/* إنشاء وتنزيل ملفات TXT وMD */
+document.getElementById("downloadDocument").onclick=()=>{
+  const content=document.getElementById("documentContent").value;
+  const format=document.getElementById("documentFormat").value;
+  let name=document.getElementById("documentName").value.trim()||"gaeel-document";
+  name=name.replace(/[\\/:*?"<>|]/g,"-").replace(/\s+/g,"-");
+  if(!content.trim()){
+    alert("اكتب محتوى المستند أولاً.");
+    return;
+  }
+  const mime=format==="md"?"text/markdown;charset=utf-8":"text/plain;charset=utf-8";
+  const blob=new Blob(["\uFEFF",content],{type:mime});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download=name+"."+format;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
 
-  save();
-  renderChat();
-  renderHistory();
+/* إرسال الرسائل */
+async function sendMessage(){
+  let content=promptInput.value.trim();
+  const imageToSend=selectedImage;
+  if(!content&&!imageToSend)return;
+  if(busy||currentPage!=="chat")return;
 
-  busy = true;
-  sendBtn.disabled = true;
-  chooseImageBtn.disabled = true;
-  cameraBtn.disabled = true;
+  if(imageToSend&&!content)content="حلل هذه الصورة واشرح لي ما الذي يظهر فيها.";
 
+  if(!clerkReady||!window.Clerk){
+    alert("نظام الحسابات لا يزال قيد التحميل، حاول بعد قليل.");return;
+  }
+  if(!window.Clerk.isSignedIn){
+    window.Clerk.openSignIn();return;
+  }
+  if(!currentId||!currentChat())createChat();
+
+  const chat=currentChat();
+  chat.messages.push({role:"user",content,image:imageToSend||null});
+  if(chat.messages.length===1){
+    chat.title=imageToSend&&!promptInput.value.trim()?"تحليل صورة":content.slice(0,35);
+  }
+  chat.updated=Date.now();
+  promptInput.value="";resizeInput();clearSelectedImage();
+  save();renderChat();renderHistory();
+
+  busy=true;sendBtn.disabled=true;
+  chooseImageBtn.disabled=true;cameraBtn.disabled=true;
   showTyping();
 
-  try {
-    const token = await window.Clerk.session?.getToken();
+  try{
+    const token=await window.Clerk.session?.getToken();
+    if(!token)throw new Error("تعذر الحصول على رمز جلسة الحساب. سجّل الدخول مجدداً.");
 
-    if (!token) {
-      throw new Error("تعذر الحصول على رمز جلسة الحساب. سجّل الدخول مجدداً.");
-    }
-
-    const response = await fetch("/api/chat", {
-      method: "POST",
-
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + token
+    const response=await fetch("/api/chat",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":"Bearer "+token
       },
-
-      body: JSON.stringify({
-        messages: chat.messages.map(m => ({
-          role: m.role,
-          content: m.content,
-          image: m.image || null
+      body:JSON.stringify({
+        messages:chat.messages.map(m=>({
+          role:m.role,content:m.content,image:m.image||null
         }))
       })
     });
 
-    const data = await response.json().catch(() => ({}));
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||"تعذر الاتصال بالخدمة.");
+    if(!data.reply)throw new Error("لم يصل رد صحيح من الخادم.");
 
-    if (!response.ok) {
-      throw new Error(data.error || "تعذر الاتصال بالخدمة.");
-    }
-
-    if (!data.reply) {
-      throw new Error("لم يصل رد صحيح من الخادم.");
-    }
-
-    chat.messages.push({
-      role: "assistant",
-      content: data.reply
-    });
-
-    chat.updated = Date.now();
-
-    save();
-
+    chat.messages.push({role:"assistant",content:data.reply});
+    chat.updated=Date.now();save();
     document.getElementById("typing")?.remove();
+    addMessage("assistant",data.reply);
+    renderHistory();scrollBottom();
 
-    addMessage("assistant", data.reply);
+    if(getSettings().autoSpeak)speakText(data.reply);
 
-    renderHistory();
-    scrollBottom();
-
-  } catch (error) {
+  }catch(error){
     document.getElementById("typing")?.remove();
-
-    addMessage(
-      "assistant",
-      "حدث خطأ أثناء الاتصال بالمساعد.\n" +
-      (error.message || "حاول مرة أخرى لاحقاً.")
-    );
-
-  } finally {
-    busy = false;
-    sendBtn.disabled = false;
-    chooseImageBtn.disabled = false;
-    cameraBtn.disabled = false;
+    addMessage("assistant","حدث خطأ أثناء الاتصال بالمساعد.\n"+
+      (error.message||"حاول مرة أخرى لاحقاً."));
+  }finally{
+    busy=false;sendBtn.disabled=false;
+    chooseImageBtn.disabled=false;cameraBtn.disabled=false;
     promptInput.focus();
   }
 }
 
-/* =========================
-   تحسين مربع الكتابة
-========================= */
-function resizeInput() {
-  promptInput.style.height = "auto";
-
-  promptInput.style.height =
-    Math.min(promptInput.scrollHeight, 180) + "px";
+/* مربع الكتابة */
+function resizeInput(){
+  promptInput.style.height="auto";
+  promptInput.style.height=Math.min(promptInput.scrollHeight,180)+"px";
 }
-
-/* =========================
-   الاقتراحات الجاهزة
-========================= */
-function attachSuggestions() {
-  document.querySelectorAll(".suggestion").forEach(btn => {
-    btn.onclick = () => {
-      promptInput.value =
-        btn.textContent.replace(/^[^\s]+\s*/, "");
-
+function attachSuggestions(){
+  document.querySelectorAll(".suggestion").forEach(btn=>{
+    btn.onclick=()=>{
+      promptInput.value=btn.textContent.replace(/^[^\s]+\s*/,"");
       sendMessage();
     };
   });
 }
-
-/* =========================
-   القائمة الجانبية
-========================= */
-function closeSidebar() {
-  document.getElementById("sidebar").classList.remove("open");
-  document.getElementById("overlay").classList.remove("show");
-}
-
-document.getElementById("newChat").onclick = createChat;
-document.getElementById("newTop").onclick = createChat;
-
-sendBtn.onclick = sendMessage;
-
-promptInput.addEventListener("input", resizeInput);
-
-promptInput.addEventListener("keydown", e => {
-  if (e.key === "Enter" && !e.shiftKey) {
-    e.preventDefault();
-    sendMessage();
+sendBtn.onclick=sendMessage;
+promptInput.addEventListener("input",resizeInput);
+promptInput.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&!e.shiftKey){
+    e.preventDefault();sendMessage();
   }
 });
 
-document.getElementById("menuBtn").onclick = () => {
+/* القائمة الجانبية */
+document.getElementById("newChat").onclick=createChat;
+document.getElementById("newTop").onclick=createChat;
+document.getElementById("menuBtn").onclick=()=>{
   document.getElementById("sidebar").classList.add("open");
   document.getElementById("overlay").classList.add("show");
 };
+document.getElementById("overlay").onclick=closeSidebar;
 
-document.getElementById("overlay").onclick = closeSidebar;
-
-/* =========================
-   الاشتراكات
-========================= */
-document.getElementById("plansBtn").onclick = () => {
-  showPage("plans");
+/* حذف المحادثات */
+document.getElementById("clearBtn").onclick=()=>{
+  if(!confirm("هل تريد حذف جميع المحادثات المحفوظة؟"))return;
+  conversations=[];currentId=null;clearSelectedImage();
+  save();renderChat();renderHistory();
 };
 
-document.getElementById("backChat").onclick = () => {
-  showPage("chat");
-};
-
-document.getElementById("freeButton").onclick = () => {
-  if (selectedPlan === "plus") {
-    if (!confirm("هل تريد العودة إلى الباقة المجانية؟")) return;
-
-    selectedPlan = "free";
-    savePlan();
-
-    alert("تم اختيار الباقة المجانية تجريبيًا.");
-  }
-};
-
-document.getElementById("plusButton").onclick = () => {
-  if (selectedPlan === "plus") return;
-
-  alert(
-    "الاشتراك المدفوع غير مفعّل بعد.\n\n" +
-    "سعر Gaeel Plus: 10.80 ريال شهريًا.\n" +
-    "سيتم إضافة الدفع الإلكتروني بعد ربط بوابة دفع آمنة."
-  );
-};
-
-/* =========================
-   مسح المحادثات
-========================= */
-document.getElementById("clearBtn").onclick = () => {
-  if (!confirm("هل تريد حذف جميع المحادثات المحفوظة؟")) return;
-
-  conversations = [];
-  currentId = null;
-
-  clearSelectedImage();
-  save();
-  renderChat();
-  renderHistory();
-};
-
-/* =========================
-   الإعدادات
-========================= */
-document.getElementById("settingsBtn").onclick = () => {
-  alert("إعدادات Gaeel AI ستتوفر في تحديث قادم.");
-};
-
-/* =========================
-   تشغيل الموقع
-========================= */
+/* التشغيل */
 attachSuggestions();
 renderHistory();
 renderChat();
 updatePlanDisplay();
-
-window.addEventListener("load", initializeClerk);
+loadSettings();
+window.addEventListener("load",initializeClerk);
 </script>
 </body>
 </html>
