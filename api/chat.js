@@ -1,6 +1,5 @@
 
 export default async function handler(req, res) {
-  // السماح بطلبات POST فقط
   if (req.method !== "POST") {
     return res.status(405).json({
       error: "الطريقة غير مسموحة."
@@ -8,8 +7,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    // التأكد من وجود مفتاح API في إعدادات Vercel
-    const apiKey = process.env.OPENAI_API_KEY;
+    const apiKey = process.env.OPENROUTER_API_KEY;
 
     if (!apiKey) {
       return res.status(500).json({
@@ -25,7 +23,6 @@ export default async function handler(req, res) {
       });
     }
 
-    // التحقق من الرسائل وتنظيفها
     const safeMessages = messages
       .filter(message =>
         message &&
@@ -38,30 +35,36 @@ export default async function handler(req, res) {
         content: message.content.slice(0, 12000)
       }));
 
-    if (!safeMessages.length ||
-        safeMessages[safeMessages.length - 1].role !== "user") {
+    if (
+      !safeMessages.length ||
+      safeMessages[safeMessages.length - 1].role !== "user"
+    ) {
       return res.status(400).json({
         error: "أرسل رسالة صحيحة أولاً."
       });
     }
 
-    // إرسال المحادثة إلى OpenAI
     const response = await fetch(
-      "https://api.openai.com/v1/responses",
+      "https://openrouter.ai/api/v1/chat/completions",
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${apiKey}`
+          "Authorization": `Bearer ${apiKey}`,
+          "HTTP-Referer": "https://gaeel-five.vercel.app",
+          "X-Title": "Gaeel AI"
         },
         body: JSON.stringify({
-          model: "gpt-5.5",
-          instructions:
-            "أنت Gaeel AI، مساعد ذكي يتحدث العربية بوضوح واحترافية. " +
-            "أجب بلغة المستخدم، وقدم إجابات مفيدة ودقيقة ومنظمة. " +
-            "ساعد في التعليم والبرمجة والكتابة والإبداع.",
-          input: safeMessages,
-          max_output_tokens: 2000
+          model: "meta-llama/llama-3.3-70b-instruct:free",
+          messages: [
+            {
+              role: "system",
+              content:
+                "أنت Gaeel AI، مساعد ذكي يتحدث العربية بوضوح واحترافية. أجب بلغة المستخدم، وقدم إجابات مفيدة ودقيقة ومنظمة. ساعد في التعليم والبرمجة والكتابة والإبداع."
+            },
+            ...safeMessages
+          ],
+          max_tokens: 2000
         })
       }
     );
@@ -69,14 +72,14 @@ export default async function handler(req, res) {
     const data = await response.json();
 
     if (!response.ok) {
-      console.error("OpenAI API error:", data.error?.message);
+      console.error("OpenRouter API error:", data.error?.message);
 
       return res.status(502).json({
         error: "تعذر الحصول على رد من خدمة الذكاء الاصطناعي."
       });
     }
 
-    const reply = data.output_text;
+    const reply = data.choices?.[0]?.message?.content;
 
     if (!reply) {
       return res.status(502).json({
