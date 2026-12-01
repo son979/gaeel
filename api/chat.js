@@ -30,10 +30,23 @@ export default async function handler(req, res) {
         typeof message.content === "string"
       )
       .slice(-30)
-      .map(message => ({
-        role: message.role,
-        content: message.content.slice(0, 12000)
-      }));
+      .map(message => {
+        const safeMessage = {
+          role: message.role,
+          content: message.content.slice(0, 12000)
+        };
+
+        if (
+          message.role === "user" &&
+          typeof message.image === "string" &&
+          /^data:image\/(jpeg|png|webp);base64,/.test(message.image) &&
+          message.image.length <= 1000000
+        ) {
+          safeMessage.image = message.image;
+        }
+
+        return safeMessage;
+      });
 
     if (
       !safeMessages.length ||
@@ -43,6 +56,50 @@ export default async function handler(req, res) {
         error: "أرسل رسالة صحيحة أولاً."
       });
     }
+
+    // الاحتفاظ بآخر 3 صور فقط لتقليل حجم الطلب.
+    let imageCount = 0;
+
+    for (let i = safeMessages.length - 1; i >= 0; i--) {
+      if (safeMessages[i].image) {
+        imageCount++;
+
+        if (imageCount > 3) {
+          delete safeMessages[i].image;
+        }
+      }
+    }
+
+    const hasImage = safeMessages.some(message => message.image);
+
+    const model = hasImage
+      ? "nvidia/nemotron-3.5-super-vl:free"
+      : "liquid/lfm-3-1.7b:free";
+
+    const formattedMessages = safeMessages.map(message => {
+      if (!message.image) {
+        return {
+          role: message.role,
+          content: message.content
+        };
+      }
+
+      return {
+        role: message.role,
+        content: [
+          {
+            type: "text",
+            text: message.content
+          },
+          {
+            type: "image_url",
+            image_url: {
+              url: message.image
+            }
+          }
+        ]
+      };
+    });
 
     const response = await fetch(
       "https://openrouter.ai/api/v1/chat/completions",
@@ -55,14 +112,14 @@ export default async function handler(req, res) {
           "X-Title": "Gaeel AI"
         },
         body: JSON.stringify({
-          model: "liquid/lfm-3-1.7b:free",
+          model,
           messages: [
             {
               role: "system",
               content:
-                "أنت Gaeel AI، مساعد ذكي يتحدث العربية بوضوح واحترافية. أجب بلغة المستخدم، وقدم إجابات مفيدة ودقيقة ومنظمة. ساعد في التعليم والبرمجة والكتابة والإبداع."
+                "أنت Gaeel AI، مساعد ذكي يتحدث العربية بوضوح واحترافية. أجب بلغة المستخدم، وقدم إجابات مفيدة ودقيقة ومنظمة. ساعد في التعليم والبرمجة والكتابة والإبداع. عندما تستقبل صورة، افحص محتواها بعناية، وصف ما يظهر فيها، ولا تخترع تفاصيل غير واضحة."
             },
-            ...safeMessages
+            ...formattedMessages
           ],
           max_tokens: 2000
         })
@@ -72,7 +129,10 @@ export default async function handler(req, res) {
     const data = await response.json();
 
     if (!response.ok) {
-      console.error("OpenRouter API error:", data.error?.message);
+      console.error(
+        "OpenRouter API error:",
+        data.error?.message || data
+      );
 
       return res.status(502).json({
         error: "تعذر الحصول على رد من خدمة الذكاء الاصطناعي."
@@ -81,7 +141,7 @@ export default async function handler(req, res) {
 
     const reply = data.choices?.[0]?.message?.content;
 
-    if (!reply) {
+    if (!reply || typeof reply !== "string") {
       return res.status(502).json({
         error: "لم يصل رد نصي من الذكاء الاصطناعي."
       });
